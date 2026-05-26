@@ -1,0 +1,28 @@
+{
+  "author": "Helvin Rymer",
+  "id": "com.helvinrymer.titantemplcd",
+  "name": "TITAN Temp LCD",
+  "description": "Minimal LCD temperature widget for Corsair pump LCD devices.",
+  "version": "0.1.12",
+  "preview_icon": "resources/icon.svg",
+  "min_framework_version": "1.0.0",
+  "os": [
+    {
+      "platform": "windows"
+    }
+  ],
+  "supported_devices": [
+    {
+      "type": "pump_lcd"
+    },
+    {
+      "type": "dashboard_lcd"
+    },
+    {
+      "type": "keyboard_lcd"
+    }
+  ],
+  "required_plugins": [
+    "widgetbuilder.sensorsdataprovider:Sensors:1.0"
+  ]
+}

@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --bar-level: 0%;
+  --bar-color: #38d982;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #05070a;
+  color: #f7fbff;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+body {
+  display: block;
+}
+
+.lcd {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100vw;
+  height: 100vh;
+  min-width: 0;
+  padding: clamp(16px, 6vmin, 34px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 16%, rgba(92, 185, 255, 0.18), transparent 36%),
+    linear-gradient(180deg, #0c1118 0%, #05070a 100%);
+}
+
+.temperature {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.readout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+.value {
+  min-width: 0;
+  font-size: clamp(52px, 31vmin, 164px);
+  font-weight: 750;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgba(78, 198, 255, 0.24);
+}
+
+.unit {
+  margin-top: clamp(9px, 4vmin, 23px);
+  margin-left: clamp(4px, 1.2vmin, 8px);
+  color: #b9c9d8;
+  font-size: clamp(18px, 8.5vmin, 46px);
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.sensor,
+.state {
+  max-width: min(84vw, 360px);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sensor {
+  margin-top: clamp(8px, 2.8vmin, 16px);
+  color: #d9e7f2;
+  font-size: clamp(13px, 4.6vmin, 24px);
+  font-weight: 600;
+}
+
+.state {
+  margin-top: clamp(5px, 1.8vmin, 10px);
+  color: #748696;
+  font-size: clamp(10px, 3.1vmin, 16px);
+  font-weight: 500;
+}
+
+.scale {
+  justify-self: stretch;
+  min-width: 0;
+  width: 100%;
+  height: clamp(8px, 3.4vmin, 16px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.scale-fill {
+  width: var(--bar-level);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bar-color);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--bar-color) 44%, transparent);
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+@media (max-width: 240px), (max-height: 240px) {
+  .lcd {
+    padding: 12px;
+  }
+
+  .value {
+    font-size: 48px;
+  }
+
+  .unit {
+    margin-top: 5px;
+    font-size: 18px;
+  }
+
+  .sensor {
+    display: none;
+  }
+}

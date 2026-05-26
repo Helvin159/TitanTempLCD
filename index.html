@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>tr('TITAN Temp LCD')</title>
+    <link rel="icon" type="image/svg+xml" href="resources/icon.svg">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="x-icue-property"
+      content="temperatureSensorId"
+      data-label="tr('Sensor')"
+      data-type="sensors-combobox"
+      data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature')"
+    >
+    <meta
+      name="x-icue-property"
+      content="centerGif"
+      data-label="tr('Center GIF')"
+      data-type="media-selector"
+      data-filters="['*.gif']"
+    >
+    <meta
+      name="x-icue-property"
+      content="minTemperature"
+      data-label="tr('Minimum Temperature')"
+      data-type="slider"
+      data-default="20"
+      data-min="0"
+      data-max="120"
+      data-step="1"
+    >
+    <meta
+      name="x-icue-property"
+      content="maxTemperature"
+      data-label="tr('Maximum Temperature')"
+      data-type="slider"
+      data-default="100"
+      data-min="1"
+      data-max="140"
+      data-step="1"
+    >
+    <meta
+      name="x-icue-property"
+      content="coolBarColor"
+      data-label="tr('Cool Color')"
+      data-type="color"
+      data-default="'#276CFF'"
+    >
+    <meta
+      name="x-icue-property"
+      content="lowBarColor"
+      data-label="tr('Low Color')"
+      data-type="color"
+      data-default="'#00C7FF'"
+    >
+    <meta
+      name="x-icue-property"
+      content="mildBarColor"
+      data-label="tr('Mild Color')"
+      data-type="color"
+      data-default="'#18D6A3'"
+    >
+    <meta
+      name="x-icue-property"
+      content="normalBarColor"
+      data-label="tr('Normal Color')"
+      data-type="color"
+      data-default="'#42E26F'"
+    >
+    <meta
+      name="x-icue-property"
+      content="warmBarColor"
+      data-label="tr('Warm Color')"
+      data-type="color"
+      data-default="'#F8DF39'"
+    >
+    <meta
+      name="x-icue-property"
+      content="hotBarColor"
+      data-label="tr('Hot Color')"
+      data-type="color"
+      data-default="'#FF9D23'"
+    >
+    <meta
+      name="x-icue-property"
+      content="criticalBarColor"
+      data-label="tr('Critical Color')"
+      data-type="color"
+      data-default="'#FF3B30'"
+    >
+    <script type="application/json" id="x-icue-groups">
+      [
+        {
+          "title": "tr('Settings')",
+          "properties": [
+            "temperatureSensorId",
+            "centerGif",
+            "minTemperature",
+            "maxTemperature",
+            "coolBarColor",
+            "lowBarColor",
+            "mildBarColor",
+            "normalBarColor",
+            "warmBarColor",
+            "hotBarColor",
+            "criticalBarColor"
+          ]
+        }
+      ]
+    </script>
+    <link rel="stylesheet" href="common/tools/media_viewer/MediaViewer.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="common/plugins/IcueWidgetApiWrapper.js"></script>
+    <script src="common/plugins/SimpleSensorApiWrapper.js"></script>
+    <script src="common/tools/media_viewer/MediaViewer.js"></script>
+  </head>
+  <body>
+    <main class="lcd" aria-live="polite">
+      <section class="gauge" aria-label="Selected temperature">
+        <div class="gauge-shell">
+          <svg class="gauge-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring-track" cx="60" cy="60" r="52" pathLength="100"></circle>
+            <g id="temperature-ring" class="ring-progress">
+              <circle class="ring-segment ring-blue" cx="60" cy="60" r="52" pathLength="100" data-start="0" data-end="17"></circle>
+              <circle class="ring-segment ring-cyan" cx="60" cy="60" r="52" pathLength="100" data-start="17" data-end="34"></circle>
+              <circle class="ring-segment ring-teal" cx="60" cy="60" r="52" pathLength="100" data-start="34" data-end="51"></circle>
+              <circle class="ring-segment ring-green" cx="60" cy="60" r="52" pathLength="100" data-start="51" data-end="68"></circle>
+              <circle class="ring-segment ring-yellow" cx="60" cy="60" r="52" pathLength="100" data-start="68" data-end="82"></circle>
+              <circle class="ring-segment ring-orange" cx="60" cy="60" r="52" pathLength="100" data-start="82" data-end="92"></circle>
+              <circle class="ring-segment ring-red" cx="60" cy="60" r="52" pathLength="100" data-start="92" data-end="100"></circle>
+            </g>
+          </svg>
+          <div class="media-frame">
+            <div id="gif-placeholder" class="gif-placeholder" aria-hidden="true"></div>
+            <div id="center-media" class="center-media" aria-hidden="true"></div>
+            <div class="temp-chip">
+              <span id="temperature-value" class="value">--</span>
+              <span id="temperature-unit" class="unit">C</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      icueEvents = window.icueEvents = window.icueEvents || {};
+      pluginSensorsdataproviderEvents = window.pluginSensorsdataproviderEvents = window.pluginSensorsdataproviderEvents || {};
+    </script>
+    <script src="scripts/widget.js"></script>
+  </body>
+</html>
